@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>דמו לאתרי מספרות</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --ink: #191614;
+      --muted: #776e67;
+      --paper: #f8f5f1;
+      --surface: rgba(255, 255, 255, .78);
+      --line: rgba(31, 25, 21, .12);
+      --accent: #b88a55;
+      --accent-strong: #8e6537;
+      --accent-soft: #efe3d2;
+      --dark: #211b18;
+      --hero-start: #32221c;
+      --hero-end: #9f7448;
+      --visual-one: #cfaa7e;
+      --visual-two: #422d25;
+      --radius: 26px;
+      --shadow: 0 22px 65px rgba(41, 27, 18, .14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Heebo, Assistant, Arial, sans-serif;
+      line-height: 1.5;
+      transition: background .35s ease, color .35s ease;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 36px;
+      padding: 7px 18px;
+      color: #fff;
+      background: #191614;
+      font-size: 12px;
+      letter-spacing: .02em;
+    }
+    .demo-bar strong { color: var(--accent-soft); }
+    .demo-dot { width: 7px; height: 7px; border-radius: 50%; background: #e9bc79; box-shadow: 0 0 0 4px rgba(233,188,121,.15); }
+
+    .site-shell { min-height: 100vh; overflow: hidden; }
+    .topnav {
+      position: absolute;
+      inset: 36px 0 auto;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 1240px;
+      width: calc(100% - 48px);
+      margin: auto;
+      padding: 22px 0;
+      color: #fff;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 190px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 15px 15px 15px 4px;
+      font-size: 22px;
+      transform: rotate(-7deg);
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(8px);
+    }
+    .brand-name { font-size: 20px; font-weight: 800; line-height: 1; }
+    .brand-sub { margin-top: 4px; color: rgba(255,255,255,.7); font-size: 11px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; font-size: 14px; color: rgba(255,255,255,.82); }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-phone { font-size: 13px; color: rgba(255,255,255,.78); direction: ltr; }
+    .menu-button { display: none; }
+
+    .hero {
+      position: relative;
+      min-height: 730px;
+      display: grid;
+      align-items: center;
+      color: #fff;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(246,215,175,.25), transparent 23%),
+        radial-gradient(circle at 83% 78%, rgba(0,0,0,.26), transparent 34%),
+        linear-gradient(116deg, var(--hero-start), var(--hero-end));
+    }
+    .hero::after { content: ''; position: absolute; inset: 0; opacity: .05; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.22), transparent 45%); pointer-events: none; }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 460px;
+      align-items: center;
+      gap: 70px;
+      max-width: 1240px;
+      width: calc(100% - 48px);
+      margin: 80px auto 0;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 23px; color: var(--accent-soft); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    .eyebrow::before { content: ''; width: 34px; height: 1px; background: currentColor; }
+    .hero h1 { max-width: 650px; margin: 0; font-size: clamp(43px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; }
+    .hero h1 em { color: var(--accent-soft); font-style: normal; }
+    .hero-copy { max-width: 515px; margin: 25px 0 0; color: rgba(255,255,255,.78); font-size: 18px; }
+    .hero-actions { display: flex; align-items: center; gap: 13px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 23px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { color: #241a13; background: var(--accent-soft); box-shadow: 0 12px 25px rgba(0,0,0,.15); }
+    .button.primary:hover { box-shadow: 0 16px 32px rgba(0,0,0,.23); }
+    .button.outline { color: #fff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.07); }
+    .button.outline:hover { background: rgba(255,255,255,.14); }
+    .hero-note { margin-top: 22px; color: rgba(255,255,255,.56); font-size: 12px; }
+
+    .hero-visual { position: relative; min-height: 510px; }
+    .portrait-card {
+      position: absolute;
+      inset: 20px 15px 0 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 180px 180px 25px 25px;
+      background:
+        radial-gradient(ellipse at 55% 30%, var(--visual-one) 0 10%, transparent 10.5%),
+        radial-gradient(ellipse at 55% 52%, #b47753 0 18%, transparent 18.5%),
+        radial-gradient(ellipse at 55% 84%, #241a17 0 31%, transparent 31.5%),
+        linear-gradient(135deg, var(--visual-two), #bd8b60 58%, #e8cba9);
+      box-shadow: 0 25px 55px rgba(0,0,0,.24);
+    }
+    .portrait-card::before {
+      content: '✦';
+      position: absolute;
+      top: 16%;
+      left: 17%;
+      color: rgba(255,255,255,.8);
+      font-size: 24px;
+      transform: rotate(-13deg);
+    }
+    .portrait-card::after {
+      content: '✂';
+      position: absolute;
+      left: 10%;
+      bottom: 13%;
+      color: rgba(255,255,255,.18);
+      font-size: 92px;
+      transform: rotate(-27deg);
+    }
+    .visual-label { position: absolute; right: 0; bottom: 18px; display: flex; align-items: center; gap: 9px; padding: 11px 15px; border: 1px solid rgba(255,255,255,.26); border-radius: 12px; color: rgba(255,255,255,.8); background: rgba(24,17,14,.34); backdrop-filter: blur(9px); font-size: 12px; }
+    .visual-label b { color: #fff; font-size: 15px; }
+    .floating-tag { position: absolute; left: -15px; top: 105px; display: flex; align-items: center; gap: 10px; padding: 12px 15px; border-radius: 12px; color: #2a1c14; background: #f8ede0; box-shadow: 0 14px 32px rgba(0,0,0,.2); font-size: 12px; }
+    .floating-tag span { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; }
+
+    .stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1240px; width: calc(100% - 48px); margin: -44px auto 0; padding: 21px 25px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); backdrop-filter: blur(14px); }
+    .stat { display: grid; place-items: center; gap: 1px; text-align: center; border-inline-start: 1px solid var(--line); }
+    .stat:first-child { border: 0; }
+    .stat strong { font-size: 27px; line-height: 1.1; }
+    .stat span { color: var(--muted); font-size: 12px; }
+
+    .section { max-width: 1240px; width: calc(100% - 48px); margin: 0 auto; padding: 104px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    .section-kicker { margin-bottom: 9px; color: var(--accent-strong); font-size: 13px; font-weight: 800; letter-spacing: .1em; }
+    .section h2 { margin: 0; font-size: clamp(31px, 4vw, 48px); line-height: 1.1; letter-spacing: -.04em; }
+    .section-intro { max-width: 410px; margin: 0; color: var(--muted); font-size: 15px; }
+
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .service-card { min-height: 230px; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.52); transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .service-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: var(--shadow); }
+    .service-icon { display: grid; place-items: center; width: 47px; height: 47px; margin-bottom: 30px; border-radius: 14px; color: var(--accent-strong); background: var(--accent-soft); font-size: 22px; }
+    .service-card h3 { margin: 0 0 7px; font-size: 20px; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .service-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; }
+    .service-time { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+    .service-price { margin: 0; color: var(--accent-strong); font-size: 13px; font-weight: 800; }
+
+    .booking {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 55px;
+      align-items: center;
+      padding: 36px;
+      border-radius: 30px;
+      color: #fff;
+      background: var(--dark);
+      box-shadow: var(--shadow);
+    }
+    .booking h2 { margin: 0 0 13px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; }
+    .booking p { max-width: 430px; margin: 0; color: rgba(255,255,255,.65); }
+    .booking-list { display: grid; gap: 13px; margin-top: 25px; padding: 0; list-style: none; color: rgba(255,255,255,.78); font-size: 14px; }
+    .booking-list li::before { content: '✓'; display: inline-grid; place-items: center; width: 21px; height: 21px; margin-inline-end: 9px; border-radius: 50%; color: var(--dark); background: var(--accent-soft); font-size: 12px; font-weight: 900; }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; padding: 23px; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); }
+    .booking-form label { display: grid; gap: 6px; color: rgba(255,255,255,.7); font-size: 12px; font-weight: 600; }
+    .booking-form label.full { grid-column: 1 / -1; }
+    .booking-form input, .booking-form select { width: 100%; min-height: 46px; padding: 0 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; outline: 0; color: #fff; background: rgba(255,255,255,.1); }
+    .booking-form option { color: #222; }
+    .booking-form input::placeholder { color: rgba(255,255,255,.42); }
+    .booking-form .button { grid-column: 1 / -1; margin-top: 4px; }
+
+    .footer { display: flex; justify-content: space-between; gap: 20px; max-width: 1240px; width: calc(100% - 48px); margin: auto; padding: 28px 0 45px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer strong { color: var(--ink); }
+
+    .theme-switcher { position: fixed; bottom: 20px; left: 20px; z-index: 10; display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid rgba(31,25,21,.15); border-radius: 15px; background: rgba(255,255,255,.88); box-shadow: 0 15px 35px rgba(31,25,21,.15); backdrop-filter: blur(15px); }
+    .sticky-cta { display: none; }
+    @media (max-width: 580px) {
+      .sticky-cta { display: block; position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 15; }
+      .sticky-cta .button { width: 100%; min-height: 52px; box-shadow: 0 10px 26px rgba(0,0,0,.28); }
+      body { padding-bottom: 82px; }
+    }
+    .theme-switcher button { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px; border: 0; border-radius: 10px; color: var(--muted); background: transparent; font-size: 12px; font-weight: 700; }
+    .theme-switcher button.active { color: var(--ink); background: var(--accent-soft); }
+    .theme-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(18,14,12,.58); backdrop-filter: blur(7px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal { width: min(440px, 100%); padding: 27px; border-radius: 23px; background: var(--paper); box-shadow: 0 30px 90px rgba(0,0,0,.3); transform: translateY(13px); transition: transform .25s; }
+    .modal-backdrop.open .modal { transform: translateY(0); }
+    .modal-top { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+    .modal h3 { margin: 0; font-size: 26px; }
+    .modal p { margin: 7px 0 20px; color: var(--muted); font-size: 13px; }
+    .close-modal { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 9px; color: var(--muted); background: var(--accent-soft); font-size: 18px; }
+    .modal-form { display: grid; gap: 12px; }
+    .modal-form label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .modal-form input, .modal-form select { min-height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; outline: 0; color: var(--ink); background: #fff; }
+    .modal-form input:focus, .modal-form select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .modal-form .button { width: 100%; margin-top: 4px; color: #fff; background: var(--accent-strong); }
+    .success-note { display: none; margin: 14px 0 0; padding: 12px; border-radius: 10px; color: #285d3d; background: #e5f3e8; font-size: 13px; font-weight: 700; }
+    .success-note.show { display: block; }
+
+    @media (max-width: 850px) {
+      .topnav { width: calc(100% - 32px); padding-top: 16px; }
+      .nav-links, .nav-phone { display: none; }
+      .menu-button { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.3); border-radius: 12px; color: #fff; background: rgba(255,255,255,.1); }
+      .hero { min-height: auto; padding: 145px 0 85px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 42px; width: calc(100% - 32px); margin-top: 20px; }
+      .hero-visual { width: min(450px, 100%); min-height: 390px; margin: auto; }
+      .portrait-card { inset: 0 15px 0 15px; }
+      .floating-tag { left: -2px; top: 72px; }
+      .hero h1 { font-size: clamp(41px, 12vw, 64px); }
+      .hero-copy { font-size: 16px; }
+      .stats, .section, .footer { width: calc(100% - 32px); }
+      .section { padding: 72px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 16px; }
+      .booking { grid-template-columns: 1fr; gap: 30px; padding: 25px; }
+    }
+    @media (max-width: 580px) {
+      .demo-bar { font-size: 11px; text-align: center; }
+      .brand-name { font-size: 17px; }
+      .brand-sub { font-size: 10px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .button { width: 100%; }
+      .stats { padding: 16px 9px; }
+      .stat strong { font-size: 21px; }
+      .stat span { font-size: 10px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .booking-form { grid-template-columns: 1fr; padding: 16px; }
+      .booking-form label.full, .booking-form .button { grid-column: auto; }
+      .theme-switcher { right: 12px; left: 12px; justify-content: center; bottom: auto; top: 12px; z-index: 16; }
+      .theme-switcher button { flex: 1; justify-content: center; padding: 0 6px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar"><span class="demo-dot"></span><strong>דמו להצגה בלבד</strong><span>הנתונים, התמונות ופרטי הקשר ניתנים להחלפה לפני פרסום</span></div>
+
+  <div class="site-shell" id="siteShell">
+    <nav class="topnav">
+      <a class="brand-lockup" href="#top" aria-label="חזרה לראש הדף">
+        <span class="brand-mark" id="brandMark">✂</span>
+        <span><span class="brand-name" id="brandName">רפאל הספר</span><span class="brand-sub" id="brandSub">גברים וילדים · בני ברק</span></span>
+      </a>
+      <div class="nav-links" aria-label="ניווט ראשי">
+        <a href="#services">שירותים</a><a href="#about">על המספרה</a><a href="#booking">קביעת תור</a>
+      </div>
+      <div class="nav-actions"><span class="nav-phone" id="navPhone">050-000-0000</span><button class="button primary" data-book>קביעת תור</button><button class="menu-button" aria-label="פתיחת תפריט">☰</button></div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy-block">
+          <div class="eyebrow" id="eyebrow">גברים וילדים · מאז 2014</div>
+          <h1 id="heroTitle">תספורת טובה<br><em>מתחילה בדיוק.</em></h1>
+          <p class="hero-copy" id="heroCopy">מספרה שכונתית עם יד בטוחה, אווירה נעימה ותוצאה שיושבת נכון גם ביום הראשון וגם שבועיים אחריו.</p>
+          <div class="hero-actions"><button class="button primary" data-book>קובעים תור <span>←</span></button><a class="button outline" href="#services">לגלות את השירותים</a></div>
+          <div class="hero-note" id="heroNote">דוגמה להצגה · אפשר להחליף את הטקסט, הצבעים והתמונות</div>
+        </div>
+        <div class="hero-visual" aria-label="תמונת אווירה לדוגמה">
+          <div class="portrait-card"></div>
+          <div class="floating-tag"><span>✦</span><b id="floatText">4.9</b><small id="floatSub">269 ביקורות</small></div>
+          <div class="visual-label"><span>פתוח היום</span><b id="visualHours">09:00 — 20:30</b></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats" id="about">
+      <div class="stat"><strong id="statRating">4.9</strong><span>דירוג לקוחות</span></div>
+      <div class="stat"><strong id="statReviews">269</strong><span>ביקורות ב־Google</span></div>
+      <div class="stat"><strong id="statYears">10+</strong><span>שנות ניסיון</span></div>
+    </section>
+
+    <main>
+      <section class="section" id="services">
+        <div class="section-head"><div><div class="section-kicker">מה יוצאים מכאן</div><h2 id="servicesTitle">פשוט להיראות<br>כמו שרצית.</h2></div><p class="section-intro" id="servicesIntro">שירות מדויק, יחס אישי והזמנה פשוטה — בדיוק הדברים שהופכים לקוח מזדמן ללקוח קבוע.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">✂</div><h3 id="service1Title">תספורת מדויקת</h3><p id="service1Text">גזירה נקייה שמתאימה למבנה הפנים ולסגנון שלך.</p><div class="service-meta"><span class="service-time" id="service1Time">~20 דק׳</span><span class="service-price" id="service1Price">החל מ־₪60</span></div></article>
+          <article class="service-card"><div class="service-icon">◒</div><h3 id="service2Title">עיצוב זקן</h3><p id="service2Text">קווים חדים, גילוח נעים וגימור שמחזיק.</p><div class="service-meta"><span class="service-time" id="service2Time">~15 דק׳</span><span class="service-price" id="service2Price">החל מ־₪35</span></div></article>
+          <article class="service-card"><div class="service-icon">✦</div><h3 id="service3Title">חבילה מלאה</h3><p id="service3Text">תספורת, זקן וגימור מושלם בפגישה אחת.</p><div class="service-meta"><span class="service-time" id="service3Time">~35 דק׳</span><span class="service-price" id="service3Price">החל מ־₪90</span></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="booking">
+        <div class="booking">
+          <div><div class="section-kicker">הפגישה הבאה שלך</div><h2 id="bookingTitle">מוכן לצאת<br>מסודר?</h2><p id="bookingCopy">השאירו פרטים ונחזור אליכם לתיאום זמן שנוח לכם.</p><ul class="booking-list"><li>תיאום מהיר ונוח</li><li>שעות פעילות גמישות</li><li>יחס אישי בכל ביקור</li></ul></div>
+          <form class="booking-form" id="inlineForm">
+            <label>שם מלא<input required name="name" placeholder="איך קוראים לך?" /></label>
+            <label>טלפון<input required name="phone" placeholder="050-000-0000" /></label>
+            <label class="full">מה תרצו להזמין?<select name="service"><option>תספורת</option><option>תספורת + זקן</option><option>תספורת לילדים</option><option>ייעוץ לסגנון חדש</option></select></label>
+            <button class="button primary" type="submit">שלחו בקשה לתור <span>←</span></button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><span><strong id="footerName">רפאל הספר</strong> · <span id="footerAddress">הרב ש״ך 66, בני ברק</span></span><span>דמו לאתר עסקי · פרטי הקשר להחלפה</span></footer>
+  </div>
+
+  <div class="sticky-cta"><button class="button primary" data-book>📅 קביעת תור</button></div>
+
+  <div class="theme-switcher" role="group" aria-label="בחירת דמו">
+    <button class="active" data-theme="rafael"><span class="theme-dot"></span>רפאל</button>
+    <button data-theme="yossi"><span class="theme-dot"></span>יוסי</button>
+    <button data-theme="gabriel"><span class="theme-dot"></span>גבריאל</button>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top"><div><h3 id="modalTitle">קביעת תור</h3><p>השאירו פרטים — זו הדגמה בלבד ולא נשלחת פנייה אמיתית.</p></div><button class="close-modal" id="closeModal" aria-label="סגירה">×</button></div>
+      <form class="modal-form" id="modalForm"><label>שם מלא<input required name="name" placeholder="השם שלך" /></label><label>טלפון<input required name="phone" placeholder="050-000-0000" /></label><label>שירות<select name="service"><option>תספורת</option><option>תספורת + זקן</option><option>תספורת לילדים</option></select></label><button class="button" type="submit">שלחו בקשת תור</button></form>
+      <div class="success-note" id="successNote">הבקשה נקלטה בדמו בהצלחה. באתר האמיתי הכפתור יכול לפתוח WhatsApp או לשלוח לוח תורים.</div>
+    </div>
+  </div>
+
+  <script>
+    const themes = {
+      rafael: {
+        name: 'רפאל הספר', sub: 'גברים וילדים · בני ברק', mark: '✂', phone: '050-000-0000', eyebrow: 'גברים וילדים · מאז 2014',
+        title: 'תספורת טובה<br><em>מתחילה בדיוק.</em>', copy: 'מספרה שכונתית עם יד בטוחה, אווירה נעימה ותוצאה שיושבת נכון גם ביום הראשון וגם שבועיים אחריו.',
+        rating: '4.9', reviews: '269', years: '10+', floatSub: '269 ביקורות', hours: '09:00 — 20:30', address: 'הרב ש״ך 66, בני ברק',
+        service: [['תספורת מדויקת','גזירה נקייה שמתאימה למבנה הפנים ולסגנון שלך.','החל מ־₪60','~20 דק׳'],['עיצוב זקן','קווים חדים, גילוח נעים וגימור שמחזיק.','החל מ־₪35','~15 דק׳'],['חבילה מלאה','תספורת, זקן וגימור מושלם בפגישה אחת.','החל מ־₪90','~35 דק׳']],
+        vars: ['#b88a55','#8e6537','#efe3d2','#211b18','#32221c','#9f7448','#cfaa7e','#422d25']
+      },
+      yossi: {
+        name: 'מספרת יוסי', sub: 'שירות VIP · בני ברק', mark: 'Y', phone: '050-000-0000', eyebrow: 'שירות VIP · אווירה משפחתית',
+        title: 'הסטייל שלך<br><em>מקבל מקום.</em>', copy: 'פגישה רגועה, הקשבה אמיתית וגימור מוקפד. מגיעים כמו שאתם — יוצאים בגרסה הכי טובה שלכם.',
+        rating: '4.8', reviews: '42', years: '5+', floatSub: '42 ביקורות', hours: '10:30 — 19:30', address: 'הרב אברהם יצחק הכהן קוק 21, בני ברק',
+        service: [['VIP Haircut','תספורת בהתאמה אישית, עם זמן להקשיב לכל פרט.','החל מ־₪70','~25 דק׳'],['Beard Ritual','עיצוב זקן, מגבת חמה וגימור מדויק.','החל מ־₪40','~15 דק׳'],['Full Look','הפגישה המלאה למי שאוהב לצאת מסודר.','החל מ־₪110','~40 דק׳']],
+        vars: ['#b6674f','#8c3e32','#f2d9cb','#281a19','#4b2724','#ba725e','#d9a08b','#3b2220']
+      },
+      gabriel: {
+        name: 'גבריאל הספר', sub: 'Haircut Studio · בני ברק', mark: 'G', phone: '050-000-0000', eyebrow: 'Haircut Studio · בני ברק · מאז 2019',
+        title: 'עיצוב שיער וזקן<br><em>ברמה אחרת.</em>', copy: 'סטודיו קטן בלב בני ברק — עבודה נקייה, דיוק וקביעת תור בלחיצה אחת ב־WhatsApp.',
+        rating: '4.8', reviews: '12', years: '5+', floatSub: '12 ביקורות', hours: '09:00 — 20:30', address: 'הרב קוטלר 16, בני ברק',
+        service: [['Clean Cut','קווים נקיים ודיוק מודרני לכל סגנון.','החל מ־₪60','~20 דק׳'],['Beard Shape','עיצוב זקן חד שמחזיק גם אחרי היציאה.','החל מ־₪35','~15 דק׳'],['The Combo','החבילה המלאה למראה חד מהראש עד הזקן.','החל מ־₪90','~35 דק׳']],
+        vars: ['#8fa58e','#4b6b58','#e0ebe0','#17231d','#1e3428','#729078','#b5c9ad','#293d30']
+      }
+    };
+
+    const root = document.documentElement;
+    const $ = (id) => document.getElementById(id);
+    let currentTheme = 'rafael';
+
+    function applyTheme(key) {
+      const t = themes[key]; currentTheme = key;
+      const v = t.vars;
+      ['accent','accent-strong','accent-soft','dark','hero-start','hero-end','visual-one','visual-two'].forEach((name, i) => root.style.setProperty('--' + name, v[i]));
+      $('brandName').textContent = t.name; $('footerName').textContent = t.name; $('brandSub').textContent = t.sub; $('brandMark').textContent = t.mark; $('navPhone').textContent = t.phone;
+      $('eyebrow').textContent = t.eyebrow; $('heroTitle').innerHTML = t.title; $('heroCopy').textContent = t.copy; $('floatText').textContent = t.rating; $('floatSub').textContent = t.floatSub; $('visualHours').textContent = t.hours;
+      $('statRating').textContent = t.rating; $('statReviews').textContent = t.reviews; $('statYears').textContent = t.years; $('footerAddress').textContent = t.address;
+      $('servicesTitle').innerHTML = key === 'yossi' ? 'הזמן שלך<br>להרגיש VIP.' : key === 'gabriel' ? 'פרטים קטנים.<br>תוצאה גדולה.' : 'פשוט להיראות<br>כמו שרצית.';
+      $('servicesIntro').textContent = key === 'gabriel' ? 'עבודה נקייה, שיחה טובה והרגשה שיוצאים מכאן בדיוק כמו שתכננתם.' : 'שירות מדויק, יחס אישי והזמנה פשוטה — בדיוק הדברים שהופכים לקוח מזדמן ללקוח קבוע.';
+      t.service.forEach((s, i) => { $('service' + (i + 1) + 'Title').textContent = s[0]; $('service' + (i + 1) + 'Text').textContent = s[1]; $('service' + (i + 1) + 'Time').textContent = s[3]; $('service' + (i + 1) + 'Price').textContent = s[2]; });
+      $('bookingTitle').innerHTML = key === 'yossi' ? 'הפגישה שלך<br>מחכה כאן.' : key === 'gabriel' ? 'בואו נעשה<br>את זה חד.' : 'מוכן לצאת<br>מסודר?';
+      $('bookingCopy').textContent = key === 'gabriel' ? 'שלחו פרטים ונחזור אליכם עם הזמן הקרוב שמתאים.' : 'השאירו פרטים ונחזור אליכם לתיאום זמן שנוח לכם.';
+      document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === key));
+      document.title = t.name + ' — דמו להצגה';
+    }
+
+    function openModal() { $('modalBackdrop').classList.add('open'); $('modalBackdrop').setAttribute('aria-hidden','false'); setTimeout(() => $('modalForm input')?.focus(), 50); }
+    function closeModal() { $('modalBackdrop').classList.remove('open'); $('modalBackdrop').setAttribute('aria-hidden','true'); $('successNote').classList.remove('show'); }
+    document.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => { applyTheme(b.dataset.theme); window.scrollTo({top: 0, behavior: 'smooth'}); }));
+    document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', openModal));
+    $('closeModal').addEventListener('click', closeModal);
+    $('modalBackdrop').addEventListener('click', (e) => { if (e.target === $('modalBackdrop')) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    $('modalForm').addEventListener('submit', (e) => { e.preventDefault(); $('successNote').classList.add('show'); e.target.reset(); });
+    $('inlineForm').addEventListener('submit', (e) => { e.preventDefault(); openModal(); });
+    applyTheme('gabriel');
+  </script>
+</body>
+</html>
